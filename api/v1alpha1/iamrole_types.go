@@ -28,8 +28,9 @@ type IamRoleSpec struct {
 	// INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
 	// Important: Run "make" to regenerate code after modifying this file
 
-	ServiceAccount string             `json:"serviceAccount"`
-	InlinePolicies []InlinePolicySpec `json:"inlinePolicies,omitempty"`
+	ServiceAccount  string             `json:"serviceAccount"`
+	ManagedPolicies []string           `json:"managedPolicies,omitempty"`
+	InlinePolicies  []InlinePolicySpec `json:"inlinePolicies,omitempty"`
 }
 
 // InlinePolicySpec struct

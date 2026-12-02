@@ -66,6 +66,10 @@ spec:
                 - resource
                 type: object
               type: array
+            managedPolicies:
+              items:
+                type: string
+              type: array
             serviceAccount:
               type: string
           required:

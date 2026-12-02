@@ -12,3 +12,5 @@ spec:
         - s3:PutObject
       resource:
         - "*"
+  managedPolicies:
+    - arn:aws:iam::aws:policy/ReadOnlyAccess

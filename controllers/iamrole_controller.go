@@ -99,6 +99,12 @@ func (r *IamRoleReconciler) Reconcile(req ctrl.Request) (ctrl.Result, error) {
 		return ctrl.Result{}, err
 	}
 
+	// Update managed policies
+	if err := r.updateManagedPolicies(iamRole); err != nil {
+		log.Error(err, "Failed to update managed policies")
+		return ctrl.Result{}, err
+	}
+
 	// Update inline policies
 	if err := r.updateInlinePolicies(iamRole); err != nil {
 		log.Error(err, "Failed to update inline policies")
